@@ -1,0 +1,3311 @@
+{
+ "meta": {
+  "units": "cm",
+  "up": "+Z",
+  "facing": "-Y",
+  "left": "+X",
+  "pose": "symmetric A-pose, arms 30 deg abducted",
+  "reference": "B_front.png 1760x2352, 3/4 front view (creature turned ~30 deg to its left, camera at its front-right)",
+  "assumptions": [
+   "150 cm = head top to floor in the reference's hunched stance (spine tips excluded)",
+   "scale measured on the mid-depth plane: 13.0 px/cm; near/far perspective error ~3% ignored",
+   "widths of the torso divided by cos(30)=0.87 to undo the 3/4 turn; limbs treated as round",
+   "depths (Y) not visible in the reference are estimated from anatomy (ratio ~0.7 of width for torso)",
+   "hands: 3 long fingers + thumb (4 digits) as in the reference close-up; feet: 3 toes",
+   "slight hunch built in: neck goes forward 7 cm, head centre 10 cm in front of the spine"
+  ],
+  "measurements_cm": {
+   "scale_px_per_cm": 13.0,
+   "head_height": 20.4,
+   "shoulder_height": 123.1,
+   "rib_bottom_height": 96.9,
+   "navel_height": 91.2,
+   "crotch_height": 75.6,
+   "hip_joint_height": 80.5,
+   "knee_height": 48.6,
+   "ankle_height": 8.1,
+   "ear_span": 40.5,
+   "ear_length": 12.7,
+   "ear_width": 9.6,
+   "cranium_visible_w": 20.4,
+   "mouth_width": 9.0,
+   "mouth_open": 3.2,
+   "shoulder_width": 35.9,
+   "chest_width": 24.0,
+   "waist_width": 13.2,
+   "pelvis_width": 18.7,
+   "thigh_diam": 5.8,
+   "knee_diam": 6.2,
+   "shin_diam": 4.1,
+   "ankle_diam": 3.2,
+   "upper_arm_len": 33.1,
+   "forearm_len": 25.8,
+   "hand_len": 28.6,
+   "upper_arm_diam": 4.1,
+   "forearm_diam": 3.7,
+   "wrist_diam": 2.8
+  },
+  "pixels": {
+   "head_top_y": 160,
+   "spine_tip_top_y": 133,
+   "front_toe_y": 2100,
+   "back_heel_y": 2045,
+   "floor_mid_y": 2110,
+   "chin_y": 425,
+   "shoulder_y": 510,
+   "rib_bottom_y": 850,
+   "navel_y": 925,
+   "crotch_y": 1127,
+   "hip_joint_y": 1063,
+   "knee_y": 1478,
+   "ankle_y": 2005,
+   "ear_span_x": [
+    723,
+    1180
+   ],
+   "ear_len_px": 165,
+   "ear_w_px": 125,
+   "cranium_w_px": 265,
+   "mouth_w_px": 101,
+   "mouth_open_px": 42,
+   "shoulder_span_x": [
+    680,
+    1085
+   ],
+   "chest_w_px": 320,
+   "waist_w_px": 150,
+   "pelvis_w_px": 212,
+   "thigh_w_px": 75,
+   "knee_w_px": 80,
+   "shin_w_px": 53,
+   "ankle_w_px": 42,
+   "upper_arm_px": 430,
+   "forearm_px": 335,
+   "hand_px": 372,
+   "upper_arm_w_px": 53,
+   "forearm_w_px": 48,
+   "wrist_w_px": 36,
+   "foot_len_px_est": 300
+  }
+ },
+ "joints": {
+  "hip_joint": [
+   7.5,
+   1.0,
+   80.0
+  ],
+  "knee": [
+   8.0,
+   -3.0,
+   48.5
+  ],
+  "ankle": [
+   8.5,
+   1.5,
+   7.5
+  ],
+  "heel": [
+   8.0,
+   5.57,
+   0.0
+  ],
+  "ball": [
+   10.94,
+   -11.8,
+   1.6
+  ],
+  "toe_tip_mid": [
+   11.94,
+   -19.13,
+   0.8
+  ],
+  "sternal_notch": [
+   1.6,
+   -8.2,
+   124.4
+  ],
+  "shoulder": [
+   15.0,
+   -3.2,
+   121.5
+  ],
+  "elbow": [
+   31.46,
+   -5.5,
+   92.99
+  ],
+  "wrist": [
+   43.31,
+   -10.08,
+   69.16
+  ],
+  "knuckle_mid": [
+   47.9,
+   -11.46,
+   58.71
+  ],
+  "pelvis_c": [
+   0,
+   1.8,
+   84.0
+  ],
+  "spine1": [
+   0,
+   1.6,
+   95.0
+  ],
+  "spine2": [
+   0,
+   0.6,
+   110.0
+  ],
+  "neck_base": [
+   0,
+   -1.5,
+   123.5
+  ],
+  "neck_top": [
+   0.0,
+   -10.2,
+   134.6
+  ],
+  "head_c": [
+   0.0,
+   -13.6,
+   141.9
+  ],
+  "head_top": [
+   0.0,
+   -13.6,
+   150.3
+  ],
+  "mouth_c": [
+   0.0,
+   -21.2,
+   134.0
+  ],
+  "nose_tip": [
+   0.0,
+   -22.0,
+   138.0
+  ],
+  "ear_root": [
+   6.2,
+   -11.6,
+   142.6
+  ],
+  "ear_tip": [
+   13.59,
+   -3.4,
+   147.8
+  ],
+  "finger_tip_index": [
+   47.43,
+   -15.93,
+   46.54
+  ],
+  "finger_tip_middle": [
+   47.71,
+   -13.33,
+   45.0
+  ],
+  "finger_tip_ring": [
+   47.7,
+   -10.29,
+   46.4
+  ],
+  "thumb_tip": [
+   42.6,
+   -17.08,
+   59.17
+  ],
+  "finger_tip_mid": [
+   47.71,
+   -13.33,
+   45.0
+  ]
+ },
+ "ear_axes": {
+  "a": [
+   0.619,
+   0.699,
+   0.359
+  ],
+  "b": [
+   0.413,
+   0.099,
+   -0.905
+  ],
+  "t": [
+   0.668,
+   -0.709,
+   0.227
+  ]
+ },
+ "toe_tips": [
+  [
+   8.26,
+   -18.58,
+   0.8
+  ],
+  [
+   11.94,
+   -19.13,
+   0.8
+  ],
+  [
+   15.33,
+   -17.31,
+   0.8
+  ]
+ ],
+ "hand_frame": {
+  "along": [
+   0.4,
+   -0.12,
+   -0.909
+  ],
+  "across": [
+   -0.048,
+   -0.993,
+   0.11
+  ],
+  "palm_normal": [
+   -0.915,
+   -0.0,
+   -0.402
+  ]
+ },
+ "dims": {
+  "total_height": 150,
+  "head": {
+   "height": 20.0,
+   "cranium_w": 14.8,
+   "cranium_d": 16.8
+  },
+  "jaw": {
+   "width": 8.0,
+   "depth": 6.4
+  },
+  "mouth": {
+   "width": 9.0,
+   "open": 2.6,
+   "depth": 4.0
+  },
+  "teeth": {
+   "upper": 14,
+   "lower": 12,
+   "length": [
+    0.7,
+    1.5
+   ],
+   "base_diam": 0.28,
+   "sunk": 0.5
+  },
+  "ears": {
+   "length": 12.0,
+   "width": 8.0,
+   "thickness": 1.8,
+   "hollow_depth": 0.6
+  },
+  "spines": {
+   "count": 30,
+   "head_len": [
+    1.5,
+    3.0
+   ],
+   "neck_len": [
+    4.5,
+    7.5
+   ],
+   "back_len": [
+    2.0,
+    4.0
+   ],
+   "base_diam": [
+    0.35,
+    0.7
+   ],
+   "sunk": 0.8
+  },
+  "neck": {
+   "length": 12.0,
+   "diam": [
+    7.4,
+    6.2
+   ]
+  },
+  "ribcage": {
+   "w": 20.6,
+   "d": 14.8,
+   "h": 28.0
+  },
+  "belly_waist": {
+   "w": 13.0,
+   "d": 9.8
+  },
+  "pelvis": {
+   "w": 16.8,
+   "d": 12.0
+  },
+  "upper_arm": {
+   "len": 33.0,
+   "diam": [
+    6.0,
+    3.7
+   ]
+  },
+  "forearm": {
+   "len": 27.0,
+   "diam": [
+    4.0,
+    2.7
+   ]
+  },
+  "hand": {
+   "palm_len": 11.5,
+   "palm_w": 6.0,
+   "fingers": {
+    "index": 13.4,
+    "middle": 14.3,
+    "ring": 12.9
+   },
+   "thumb": 9.6,
+   "count": "3 fingers + thumb"
+  },
+  "thigh": {
+   "len": 32.2,
+   "diam": [
+    10.0,
+    5.8
+   ]
+  },
+  "knee": {
+   "w": 6.6
+  },
+  "shin": {
+   "len": 40.7,
+   "diam": [
+    5.4,
+    3.3
+   ]
+  },
+  "ankle": {
+   "w": 4.4,
+   "height": 7.5
+  },
+  "foot": {
+   "len": 24.5,
+   "w": 7.0,
+   "yaw_out_deg": 7.0
+  },
+  "toes": {
+   "count": 3,
+   "len": [
+    6.6,
+    7.6,
+    6.2
+   ],
+   "diam": [
+    2.3,
+    1.5
+   ]
+  }
+ },
+ "blobs": [
+  {
+   "name": "pelvis",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    1.8,
+    84.0
+   ],
+   "r": [
+    9.0,
+    6.3,
+    7.0
+   ],
+   "mirror": false,
+   "k": 0,
+   "op": "add"
+  },
+  {
+   "name": "waist",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    0.6,
+    94.0
+   ],
+   "r": [
+    7.9,
+    5.5,
+    8.0
+   ],
+   "mirror": false,
+   "k": 4.5,
+   "op": "add"
+  },
+  {
+   "name": "lower_back",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    3.4,
+    96.0
+   ],
+   "r": [
+    5.3,
+    3.1,
+    6.0
+   ],
+   "mirror": false,
+   "k": 2.5,
+   "op": "add"
+  },
+  {
+   "name": "belly",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    -2.3,
+    89.0
+   ],
+   "r": [
+    4.9,
+    2.4,
+    4.4
+   ],
+   "mirror": false,
+   "k": 2.5,
+   "op": "add"
+  },
+  {
+   "name": "ribcage",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    -1.7,
+    111.0
+   ],
+   "r": [
+    11.8,
+    8.0,
+    13.5
+   ],
+   "mirror": false,
+   "k": 3.0,
+   "op": "add",
+   "dir": [
+    0.0,
+    -0.233,
+    0.972
+   ],
+   "side": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "ribcage_low",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    -1.0,
+    104.5
+   ],
+   "r": [
+    10.5,
+    7.0,
+    6.5
+   ],
+   "mirror": false,
+   "k": 3.5,
+   "op": "add"
+  },
+  {
+   "name": "upper_chest",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    -3.4,
+    118.8
+   ],
+   "r": [
+    11.4,
+    6.6,
+    6.4
+   ],
+   "mirror": false,
+   "k": 3.8,
+   "op": "add",
+   "dir": [
+    0.0,
+    -0.233,
+    0.972
+   ],
+   "side": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "upper_back",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    3.6,
+    116.5
+   ],
+   "r": [
+    8.3,
+    4.6,
+    9.0
+   ],
+   "mirror": false,
+   "k": 2.5,
+   "op": "add",
+   "dir": [
+    0.0,
+    -0.33,
+    0.944
+   ],
+   "side": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "hunch",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    4.6,
+    120.0
+   ],
+   "r": [
+    6.0,
+    3.4,
+    5.5
+   ],
+   "mirror": false,
+   "k": 2.5,
+   "op": "add"
+  },
+  {
+   "name": "scapula",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    7.2,
+    4.4,
+    117.0
+   ],
+   "r": [
+    4.2,
+    0.8,
+    5.6
+   ],
+   "mirror": true,
+   "k": 2.6,
+   "op": "add",
+   "dir": [
+    0.148,
+    0.098,
+    0.984
+   ],
+   "side": [
+    0.928,
+    -0.371,
+    0.0
+   ]
+  },
+  {
+   "name": "iliac_crest",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    6.0,
+    -0.8,
+    89.0
+   ],
+   "r": [
+    1.6,
+    2.4,
+    1.3
+   ],
+   "mirror": true,
+   "k": 2.0,
+   "op": "add"
+  },
+  {
+   "name": "glute",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    4.6,
+    5.4,
+    80.5
+   ],
+   "r": [
+    4.1,
+    3.0,
+    5.2
+   ],
+   "mirror": true,
+   "k": 2.0,
+   "op": "add"
+  },
+  {
+   "name": "groin",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    0.4,
+    77.6
+   ],
+   "r": [
+    3.6,
+    3.2,
+    3.0
+   ],
+   "mirror": false,
+   "k": 1.6,
+   "op": "add"
+  },
+  {
+   "name": "pec",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    5.4,
+    -8.1,
+    118.2
+   ],
+   "r": [
+    4.6,
+    1.1,
+    3.6
+   ],
+   "mirror": true,
+   "k": 3.8,
+   "op": "add",
+   "dir": [
+    0.0,
+    -0.196,
+    0.981
+   ],
+   "side": [
+    0.97,
+    0.146,
+    -0.194
+   ]
+  },
+  {
+   "name": "neck",
+   "group": "neck",
+   "type": "chain",
+   "pts": [
+    [
+     0,
+     -0.6,
+     122.0,
+     3.9
+    ],
+    [
+     0.0,
+     -5.4,
+     129.2,
+     3.4
+    ],
+    [
+     0.0,
+     -10.5,
+     135.0,
+     3.2
+    ]
+   ],
+   "mirror": false,
+   "k": 2.4,
+   "op": "add"
+  },
+  {
+   "name": "trapezius",
+   "group": "neck",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    0.6,
+    124.4
+   ],
+   "r": [
+    8.2,
+    4.6,
+    3.2
+   ],
+   "mirror": false,
+   "k": 4.0,
+   "op": "add",
+   "dir": [
+    0.0,
+    -0.287,
+    0.958
+   ],
+   "side": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "sternomastoid",
+   "group": "neck",
+   "type": "chain",
+   "pts": [
+    [
+     3.6,
+     -10.8,
+     136.4,
+     0.8
+    ],
+    [
+     2.8,
+     -9.0,
+     130.0,
+     0.75
+    ],
+    [
+     1.6,
+     -8.2,
+     125.0,
+     0.7
+    ]
+   ],
+   "mirror": true,
+   "k": 1.4,
+   "op": "add"
+  },
+  {
+   "name": "cranium",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    0.0,
+    -13.2,
+    144.0
+   ],
+   "r": [
+    7.2,
+    7.3,
+    7.0
+   ],
+   "mirror": false,
+   "k": 2.2,
+   "op": "add"
+  },
+  {
+   "name": "occiput",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    0.0,
+    -8.6,
+    142.0
+   ],
+   "r": [
+    5.3,
+    4.4,
+    5.2
+   ],
+   "mirror": false,
+   "k": 2.5,
+   "op": "add"
+  },
+  {
+   "name": "forehead",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    0.0,
+    -16.6,
+    141.6
+   ],
+   "r": [
+    5.6,
+    3.4,
+    3.6
+   ],
+   "mirror": false,
+   "k": 2.8,
+   "op": "add",
+   "dir": [
+    0.0,
+    -0.215,
+    0.977
+   ],
+   "side": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "temple",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    5.9,
+    -14.2,
+    141.2
+   ],
+   "r": [
+    1.9,
+    3.4,
+    2.8
+   ],
+   "mirror": true,
+   "k": 2.6,
+   "op": "add"
+  },
+  {
+   "name": "brow",
+   "group": "head",
+   "type": "chain",
+   "pts": [
+    [
+     -4.3,
+     -16.8,
+     140.7,
+     0.75
+    ],
+    [
+     -2.4,
+     -18.6,
+     141.3,
+     0.95
+    ],
+    [
+     0.0,
+     -19.1,
+     141.5,
+     0.9
+    ],
+    [
+     2.4,
+     -18.6,
+     141.3,
+     0.95
+    ],
+    [
+     4.3,
+     -16.8,
+     140.7,
+     0.75
+    ]
+   ],
+   "mirror": false,
+   "k": 1.3,
+   "op": "add"
+  },
+  {
+   "name": "socket",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    2.6,
+    -20.6,
+    139.8
+   ],
+   "r": [
+    1.8,
+    1.3,
+    1.25
+   ],
+   "mirror": true,
+   "k": 1.1,
+   "op": "sub"
+  },
+  {
+   "name": "midface",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    0.0,
+    -17.8,
+    138.0
+   ],
+   "r": [
+    5.0,
+    3.4,
+    3.2
+   ],
+   "mirror": false,
+   "k": 2.4,
+   "op": "add",
+   "dir": [
+    0.0,
+    -0.27,
+    0.963
+   ],
+   "side": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "cheekbone",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    4.9,
+    -17.0,
+    138.4
+   ],
+   "r": [
+    1.4,
+    1.8,
+    1.1
+   ],
+   "mirror": true,
+   "k": 1.8,
+   "op": "add"
+  },
+  {
+   "name": "cheek_hollow",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    4.4,
+    -17.4,
+    135.8
+   ],
+   "r": [
+    1.4,
+    1.9,
+    1.7
+   ],
+   "mirror": true,
+   "k": 1.4,
+   "op": "sub"
+  },
+  {
+   "name": "muzzle",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    0.0,
+    -18.4,
+    134.9
+   ],
+   "r": [
+    5.4,
+    1.9,
+    2.6
+   ],
+   "mirror": false,
+   "k": 3.6,
+   "op": "add"
+  },
+  {
+   "name": "nose",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    0.0,
+    -21.2,
+    138.0
+   ],
+   "r": [
+    0.9,
+    0.8,
+    0.9
+   ],
+   "mirror": false,
+   "k": 1.6,
+   "op": "add"
+  },
+  {
+   "name": "upper_lip",
+   "group": "head",
+   "type": "chain",
+   "pts": [
+    [
+     -4.93,
+     -17.9,
+     134.9,
+     0.34
+    ],
+    [
+     -3.7,
+     -20.0,
+     135.7,
+     0.44
+    ],
+    [
+     -1.72,
+     -21.5,
+     136.2,
+     0.48
+    ],
+    [
+     0.0,
+     -21.8,
+     136.3,
+     0.48
+    ],
+    [
+     1.72,
+     -21.5,
+     136.2,
+     0.48
+    ],
+    [
+     3.7,
+     -20.0,
+     135.7,
+     0.44
+    ],
+    [
+     4.93,
+     -17.9,
+     134.9,
+     0.34
+    ]
+   ],
+   "mirror": false,
+   "k": 0.6,
+   "op": "add"
+  },
+  {
+   "name": "lower_lip",
+   "group": "head",
+   "type": "chain",
+   "pts": [
+    [
+     -4.44,
+     -18.0,
+     132.2,
+     0.27
+    ],
+    [
+     -3.2,
+     -19.7,
+     131.6,
+     0.34
+    ],
+    [
+     -1.48,
+     -20.9,
+     131.2,
+     0.37
+    ],
+    [
+     0.0,
+     -21.1,
+     131.1,
+     0.37
+    ],
+    [
+     1.48,
+     -20.9,
+     131.2,
+     0.37
+    ],
+    [
+     3.2,
+     -19.7,
+     131.6,
+     0.34
+    ],
+    [
+     4.44,
+     -18.0,
+     132.2,
+     0.27
+    ]
+   ],
+   "mirror": false,
+   "k": 0.6,
+   "op": "add"
+  },
+  {
+   "name": "chin",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    0.0,
+    -17.5,
+    131.4
+   ],
+   "r": [
+    2.0,
+    1.6,
+    1.3
+   ],
+   "mirror": false,
+   "k": 2.6,
+   "op": "add"
+  },
+  {
+   "name": "jaw",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    4.2,
+    -16.0,
+    132.8
+   ],
+   "r": [
+    1.4,
+    3.0,
+    2.0
+   ],
+   "mirror": true,
+   "k": 2.4,
+   "op": "add"
+  },
+  {
+   "name": "throat",
+   "group": "head",
+   "type": "ellipsoid",
+   "c": [
+    0.0,
+    -14.2,
+    131.3
+   ],
+   "r": [
+    2.0,
+    2.8,
+    1.5
+   ],
+   "mirror": false,
+   "k": 3.2,
+   "op": "add"
+  },
+  {
+   "name": "ear0",
+   "group": "ear",
+   "type": "ellipsoid",
+   "c": [
+    7.39,
+    -10.403,
+    142.86
+   ],
+   "r": [
+    1.728,
+    0.52,
+    1.84
+   ],
+   "mirror": true,
+   "k": 1.2,
+   "op": "add",
+   "dir": [
+    0.619,
+    0.699,
+    0.359
+   ],
+   "side": [
+    0.413,
+    0.099,
+    -0.905
+   ]
+  },
+  {
+   "name": "ear1",
+   "group": "ear",
+   "type": "ellipsoid",
+   "c": [
+    8.756,
+    -8.861,
+    143.776
+   ],
+   "r": [
+    2.88,
+    0.48,
+    2.392
+   ],
+   "mirror": true,
+   "k": 1.2,
+   "op": "add",
+   "dir": [
+    0.619,
+    0.699,
+    0.359
+   ],
+   "side": [
+    0.413,
+    0.099,
+    -0.905
+   ]
+  },
+  {
+   "name": "ear2",
+   "group": "ear",
+   "type": "ellipsoid",
+   "c": [
+    10.236,
+    -7.19,
+    144.877
+   ],
+   "r": [
+    2.952,
+    0.44,
+    2.392
+   ],
+   "mirror": true,
+   "k": 1.2,
+   "op": "add",
+   "dir": [
+    0.619,
+    0.699,
+    0.359
+   ],
+   "side": [
+    0.413,
+    0.099,
+    -0.905
+   ]
+  },
+  {
+   "name": "ear3",
+   "group": "ear",
+   "type": "ellipsoid",
+   "c": [
+    11.603,
+    -5.647,
+    145.995
+   ],
+   "r": [
+    2.088,
+    0.4,
+    2.024
+   ],
+   "mirror": true,
+   "k": 0.9,
+   "op": "add",
+   "dir": [
+    0.619,
+    0.699,
+    0.359
+   ],
+   "side": [
+    0.413,
+    0.099,
+    -0.905
+   ]
+  },
+  {
+   "name": "ear4",
+   "group": "ear",
+   "type": "ellipsoid",
+   "c": [
+    12.798,
+    -4.298,
+    147.054
+   ],
+   "r": [
+    1.008,
+    0.36,
+    1.38
+   ],
+   "mirror": true,
+   "k": 0.9,
+   "op": "add",
+   "dir": [
+    0.619,
+    0.699,
+    0.359
+   ],
+   "side": [
+    0.413,
+    0.099,
+    -0.905
+   ]
+  },
+  {
+   "name": "ear5",
+   "group": "ear",
+   "type": "ellipsoid",
+   "c": [
+    13.595,
+    -3.398,
+    147.801
+   ],
+   "r": [
+    0.36,
+    0.32,
+    0.736
+   ],
+   "mirror": true,
+   "k": 0.9,
+   "op": "add",
+   "dir": [
+    0.619,
+    0.699,
+    0.359
+   ],
+   "side": [
+    0.413,
+    0.099,
+    -0.905
+   ]
+  },
+  {
+   "name": "ear_hollow0",
+   "group": "ear",
+   "type": "ellipsoid",
+   "c": [
+    9.07,
+    -9.194,
+    143.882
+   ],
+   "r": [
+    2.189,
+    0.43,
+    1.961
+   ],
+   "mirror": true,
+   "k": 0.45,
+   "op": "sub",
+   "dir": [
+    0.619,
+    0.699,
+    0.359
+   ],
+   "side": [
+    0.413,
+    0.099,
+    -0.905
+   ]
+  },
+  {
+   "name": "ear_hollow1",
+   "group": "ear",
+   "type": "ellipsoid",
+   "c": [
+    10.55,
+    -7.523,
+    144.984
+   ],
+   "r": [
+    2.244,
+    0.43,
+    1.961
+   ],
+   "mirror": true,
+   "k": 0.45,
+   "op": "sub",
+   "dir": [
+    0.619,
+    0.699,
+    0.359
+   ],
+   "side": [
+    0.413,
+    0.099,
+    -0.905
+   ]
+  },
+  {
+   "name": "ear_hollow2",
+   "group": "ear",
+   "type": "ellipsoid",
+   "c": [
+    11.917,
+    -5.98,
+    146.102
+   ],
+   "r": [
+    1.587,
+    0.43,
+    1.66
+   ],
+   "mirror": true,
+   "k": 0.45,
+   "op": "sub",
+   "dir": [
+    0.619,
+    0.699,
+    0.359
+   ],
+   "side": [
+    0.413,
+    0.099,
+    -0.905
+   ]
+  },
+  {
+   "name": "ear_hollow3",
+   "group": "ear",
+   "type": "ellipsoid",
+   "c": [
+    13.112,
+    -4.631,
+    147.161
+   ],
+   "r": [
+    0.766,
+    0.43,
+    1.132
+   ],
+   "mirror": true,
+   "k": 0.45,
+   "op": "sub",
+   "dir": [
+    0.619,
+    0.699,
+    0.359
+   ],
+   "side": [
+    0.413,
+    0.099,
+    -0.905
+   ]
+  },
+  {
+   "name": "antihelix",
+   "group": "ear",
+   "type": "chain",
+   "pts": [
+    [
+     7.847,
+     -9.659,
+     144.429,
+     0.3
+    ],
+    [
+     9.482,
+     -7.761,
+     145.962,
+     0.34
+    ],
+    [
+     11.519,
+     -5.587,
+     147.016,
+     0.26
+    ]
+   ],
+   "mirror": true,
+   "k": 0.35,
+   "op": "add"
+  },
+  {
+   "name": "crus",
+   "group": "ear",
+   "type": "chain",
+   "pts": [
+    [
+     8.798,
+     -9.32,
+     142.703,
+     0.26
+    ],
+    [
+     10.42,
+     -7.738,
+     143.144,
+     0.28
+    ]
+   ],
+   "mirror": true,
+   "k": 0.35,
+   "op": "add"
+  },
+  {
+   "name": "deltoid",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    14.8,
+    -3.0,
+    122.6
+   ],
+   "r": [
+    3.8,
+    4.0,
+    4.4
+   ],
+   "mirror": true,
+   "k": 3.2,
+   "op": "add",
+   "dir": [
+    0.41,
+    0.0,
+    0.912
+   ],
+   "side": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "clavicle",
+   "group": "torso",
+   "type": "chain",
+   "pts": [
+    [
+     1.8,
+     -8.4,
+     124.4,
+     0.72
+    ],
+    [
+     8.0,
+     -8.7,
+     125.0,
+     0.64
+    ],
+    [
+     14.0,
+     -4.5,
+     124.7,
+     0.78
+    ]
+   ],
+   "mirror": true,
+   "k": 1.8,
+   "op": "add"
+  },
+  {
+   "name": "sternal_groove",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    -10.0,
+    112.5
+   ],
+   "r": [
+    1.7,
+    1.0,
+    8.5
+   ],
+   "mirror": false,
+   "k": 2.4,
+   "op": "sub"
+  },
+  {
+   "name": "epigastric",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    0,
+    -7.6,
+    99.0
+   ],
+   "r": [
+    5.0,
+    1.6,
+    3.0
+   ],
+   "mirror": false,
+   "k": 1.5,
+   "op": "sub"
+  },
+  {
+   "name": "scapula_edge",
+   "group": "torso",
+   "type": "chain",
+   "pts": [
+    [
+     4.6,
+     7.4,
+     121.5,
+     0.55
+    ],
+    [
+     4.0,
+     6.9,
+     116.5,
+     0.55
+    ],
+    [
+     4.6,
+     6.2,
+     111.5,
+     0.45
+    ]
+   ],
+   "mirror": true,
+   "k": 0.7,
+   "op": "add"
+  },
+  {
+   "name": "rib1",
+   "group": "torso",
+   "type": "chain",
+   "pts": [
+    [
+     5.602,
+     -9.217,
+     117.0,
+     0.24
+    ],
+    [
+     7.956,
+     -7.74,
+     117.5,
+     0.62
+    ],
+    [
+     9.392,
+     -5.879,
+     118.0,
+     0.62
+    ],
+    [
+     9.797,
+     -3.865,
+     118.5,
+     0.62
+    ],
+    [
+     9.175,
+     -1.937,
+     119.0,
+     0.62
+    ],
+    [
+     7.651,
+     -0.316,
+     119.5,
+     0.62
+    ],
+    [
+     5.449,
+     0.82,
+     120.0,
+     0.62
+    ],
+    [
+     2.867,
+     1.361,
+     120.5,
+     0.24
+    ]
+   ],
+   "mirror": true,
+   "k": 0.6,
+   "op": "add"
+  },
+  {
+   "name": "rib2",
+   "group": "torso",
+   "type": "chain",
+   "pts": [
+    [
+     6.177,
+     -8.906,
+     113.1,
+     0.24
+    ],
+    [
+     8.896,
+     -7.354,
+     113.686,
+     0.62
+    ],
+    [
+     10.657,
+     -5.321,
+     114.271,
+     0.62
+    ],
+    [
+     11.291,
+     -3.046,
+     114.857,
+     0.62
+    ],
+    [
+     10.756,
+     -0.793,
+     115.443,
+     0.62
+    ],
+    [
+     9.139,
+     1.183,
+     116.029,
+     0.62
+    ],
+    [
+     6.649,
+     2.663,
+     116.614,
+     0.62
+    ],
+    [
+     3.585,
+     3.49,
+     117.2,
+     0.24
+    ]
+   ],
+   "mirror": true,
+   "k": 0.6,
+   "op": "add"
+  },
+  {
+   "name": "rib3",
+   "group": "torso",
+   "type": "chain",
+   "pts": [
+    [
+     6.197,
+     -7.992,
+     109.2,
+     0.24
+    ],
+    [
+     9.045,
+     -6.523,
+     109.871,
+     0.62
+    ],
+    [
+     10.978,
+     -4.511,
+     110.543,
+     0.62
+    ],
+    [
+     11.781,
+     -2.19,
+     111.214,
+     0.62
+    ],
+    [
+     11.366,
+     0.173,
+     111.886,
+     0.62
+    ],
+    [
+     9.782,
+     2.304,
+     112.557,
+     0.62
+    ],
+    [
+     7.211,
+     3.958,
+     113.229,
+     0.62
+    ],
+    [
+     3.942,
+     4.946,
+     113.9,
+     0.24
+    ]
+   ],
+   "mirror": true,
+   "k": 0.6,
+   "op": "add"
+  },
+  {
+   "name": "rib4",
+   "group": "torso",
+   "type": "chain",
+   "pts": [
+    [
+     5.838,
+     -6.482,
+     105.3,
+     0.24
+    ],
+    [
+     8.7,
+     -5.27,
+     106.057,
+     0.62
+    ],
+    [
+     10.756,
+     -3.474,
+     106.814,
+     0.62
+    ],
+    [
+     11.738,
+     -1.301,
+     107.571,
+     0.62
+    ],
+    [
+     11.165,
+     0.99,
+     108.329,
+     0.62
+    ],
+    [
+     9.748,
+     3.122,
+     109.086,
+     0.62
+    ],
+    [
+     7.284,
+     4.834,
+     109.843,
+     0.62
+    ],
+    [
+     4.034,
+     5.91,
+     110.6,
+     0.24
+    ]
+   ],
+   "mirror": true,
+   "k": 0.6,
+   "op": "add"
+  },
+  {
+   "name": "rib5",
+   "group": "torso",
+   "type": "chain",
+   "pts": [
+    [
+     4.528,
+     -4.166,
+     101.4,
+     0.24
+    ],
+    [
+     7.115,
+     -3.489,
+     102.243,
+     0.62
+    ],
+    [
+     9.166,
+     -2.168,
+     103.086,
+     0.62
+    ],
+    [
+     10.338,
+     -0.376,
+     103.929,
+     0.62
+    ],
+    [
+     10.409,
+     1.649,
+     104.771,
+     0.62
+    ],
+    [
+     9.301,
+     3.634,
+     105.614,
+     0.62
+    ],
+    [
+     7.091,
+     5.304,
+     106.457,
+     0.62
+    ],
+    [
+     3.998,
+     6.418,
+     107.3,
+     0.24
+    ]
+   ],
+   "mirror": true,
+   "k": 0.6,
+   "op": "add"
+  },
+  {
+   "name": "rib6",
+   "group": "torso",
+   "type": "chain",
+   "pts": [
+    [
+     1.44,
+     0.023,
+     97.5,
+     0.24
+    ],
+    [
+     3.408,
+     -0.546,
+     98.429,
+     0.62
+    ],
+    [
+     5.727,
+     -0.385,
+     99.357,
+     0.62
+    ],
+    [
+     7.383,
+     0.605,
+     100.286,
+     0.62
+    ],
+    [
+     8.082,
+     2.088,
+     101.214,
+     0.62
+    ],
+    [
+     7.655,
+     3.752,
+     102.143,
+     0.62
+    ],
+    [
+     6.095,
+     5.285,
+     103.071,
+     0.62
+    ],
+    [
+     3.554,
+     6.408,
+     104.0,
+     0.24
+    ]
+   ],
+   "mirror": true,
+   "k": 0.6,
+   "op": "add"
+  },
+  {
+   "name": "shoulder_fill",
+   "group": "torso",
+   "type": "ellipsoid",
+   "c": [
+    8.0,
+    -4.4,
+    122.4
+   ],
+   "r": [
+    5.4,
+    3.0,
+    2.8
+   ],
+   "mirror": true,
+   "k": 4.5,
+   "op": "add"
+  },
+  {
+   "name": "thigh",
+   "group": "leg",
+   "type": "chain",
+   "pts": [
+    [
+     7.1,
+     1.4,
+     81.0,
+     5.9
+    ],
+    [
+     7.675,
+     -0.4,
+     68.975,
+     4.6
+    ],
+    [
+     7.86,
+     -1.88,
+     57.32,
+     3.7
+    ],
+    [
+     8.0,
+     -2.7,
+     50.5,
+     3.0
+    ]
+   ],
+   "mirror": true,
+   "k": 1.8,
+   "op": "add",
+   "k0": 3.2
+  },
+  {
+   "name": "vastus",
+   "group": "leg",
+   "type": "ellipsoid",
+   "c": [
+    8.49,
+    -3.22,
+    55.43
+   ],
+   "r": [
+    2.0,
+    1.7,
+    4.4
+   ],
+   "mirror": true,
+   "k": 2.2,
+   "op": "add",
+   "dir": [
+    -0.016,
+    0.126,
+    0.992
+   ],
+   "side": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "patella",
+   "group": "leg",
+   "type": "ellipsoid",
+   "c": [
+    8.0,
+    -5.2,
+    48.9
+   ],
+   "r": [
+    1.7,
+    1.0,
+    2.1
+   ],
+   "mirror": true,
+   "k": 1.4,
+   "op": "add"
+  },
+  {
+   "name": "condyle_out",
+   "group": "leg",
+   "type": "ellipsoid",
+   "c": [
+    9.4,
+    -3.3,
+    48.5
+   ],
+   "r": [
+    1.4,
+    2.2,
+    2.3
+   ],
+   "mirror": true,
+   "k": 1.6,
+   "op": "add"
+  },
+  {
+   "name": "condyle_in",
+   "group": "leg",
+   "type": "ellipsoid",
+   "c": [
+    6.6,
+    -3.3,
+    48.5
+   ],
+   "r": [
+    1.4,
+    2.2,
+    2.3
+   ],
+   "mirror": true,
+   "k": 1.6,
+   "op": "add"
+  },
+  {
+   "name": "tibia_head",
+   "group": "leg",
+   "type": "ellipsoid",
+   "c": [
+    8.0,
+    -4.0,
+    45.1
+   ],
+   "r": [
+    2.4,
+    2.1,
+    2.4
+   ],
+   "mirror": true,
+   "k": 1.8,
+   "op": "add"
+  },
+  {
+   "name": "shin",
+   "group": "leg",
+   "type": "chain",
+   "pts": [
+    [
+     8.0,
+     -3.4,
+     46.5,
+     2.95
+    ],
+    [
+     8.175,
+     -1.425,
+     34.15,
+     2.6
+    ],
+    [
+     8.375,
+     0.375,
+     17.75,
+     2.0
+    ],
+    [
+     8.5,
+     1.8,
+     7.5,
+     1.8
+    ]
+   ],
+   "mirror": true,
+   "k": 1.6,
+   "op": "add"
+  },
+  {
+   "name": "calf",
+   "group": "leg",
+   "type": "ellipsoid",
+   "c": [
+    8.135,
+    -0.185,
+    37.43
+   ],
+   "r": [
+    2.5,
+    2.5,
+    7.2
+   ],
+   "mirror": true,
+   "k": 2.4,
+   "op": "add",
+   "dir": [
+    -0.012,
+    -0.109,
+    0.994
+   ],
+   "side": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "tibia_ridge",
+   "group": "leg",
+   "type": "chain",
+   "pts": [
+    [
+     8.06,
+     -4.56,
+     43.58,
+     1.15
+    ],
+    [
+     8.35,
+     -1.25,
+     19.8,
+     0.9
+    ]
+   ],
+   "mirror": true,
+   "k": 0.9,
+   "op": "add"
+  },
+  {
+   "name": "malleolus_out",
+   "group": "leg",
+   "type": "ellipsoid",
+   "c": [
+    10.05,
+    1.8,
+    7.2
+   ],
+   "r": [
+    0.8,
+    1.0,
+    1.1
+   ],
+   "mirror": true,
+   "k": 1.0,
+   "op": "add"
+  },
+  {
+   "name": "ankle",
+   "group": "leg",
+   "type": "ellipsoid",
+   "c": [
+    8.5,
+    1.9,
+    5.7
+   ],
+   "r": [
+    1.7,
+    2.1,
+    2.3
+   ],
+   "mirror": true,
+   "k": 1.5,
+   "op": "add"
+  },
+  {
+   "name": "malleolus_in",
+   "group": "leg",
+   "type": "ellipsoid",
+   "c": [
+    7.05,
+    1.3,
+    7.7
+   ],
+   "r": [
+    0.8,
+    1.0,
+    1.1
+   ],
+   "mirror": true,
+   "k": 1.0,
+   "op": "add"
+  },
+  {
+   "name": "achilles",
+   "group": "leg",
+   "type": "chain",
+   "pts": [
+    [
+     8.5,
+     2.8,
+     17.5,
+     1.15
+    ],
+    [
+     8.5,
+     3.4,
+     8.5,
+     1.05
+    ]
+   ],
+   "mirror": true,
+   "k": 1.6,
+   "op": "add"
+  },
+  {
+   "name": "heel",
+   "group": "foot",
+   "type": "ellipsoid",
+   "c": [
+    8.366,
+    2.592,
+    2.6
+   ],
+   "r": [
+    2.0,
+    2.4,
+    2.5
+   ],
+   "mirror": true,
+   "k": 2.0,
+   "op": "add"
+  },
+  {
+   "name": "instep",
+   "group": "foot",
+   "type": "ellipsoid",
+   "c": [
+    9.384,
+    -2.421,
+    3.0
+   ],
+   "r": [
+    2.35,
+    1.9,
+    6.0
+   ],
+   "mirror": true,
+   "k": 2.0,
+   "op": "add",
+   "dir": [
+    0.117,
+    -0.951,
+    -0.287
+   ],
+   "side": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "ball",
+   "group": "foot",
+   "type": "ellipsoid",
+   "c": [
+    10.756,
+    -10.313,
+    1.45
+   ],
+   "r": [
+    3.1,
+    2.5,
+    1.45
+   ],
+   "mirror": true,
+   "k": 1.2,
+   "op": "add"
+  },
+  {
+   "name": "arch_out",
+   "group": "foot",
+   "type": "ellipsoid",
+   "c": [
+    11.155,
+    -3.715,
+    1.4
+   ],
+   "r": [
+    1.6,
+    6.0,
+    1.4
+   ],
+   "mirror": true,
+   "k": 1.2,
+   "op": "add"
+  },
+  {
+   "name": "metatarsal0",
+   "group": "foot",
+   "type": "chain",
+   "pts": [
+    [
+     8.247,
+     -2.057,
+     3.6,
+     0.95
+    ],
+    [
+     8.235,
+     -11.932,
+     1.6,
+     1.1
+    ]
+   ],
+   "mirror": true,
+   "k": 0.8,
+   "op": "add"
+  },
+  {
+   "name": "toe0",
+   "group": "foot",
+   "type": "chain",
+   "pts": [
+    [
+     8.235,
+     -11.932,
+     1.6,
+     1.1
+    ],
+    [
+     8.288,
+     -15.583,
+     1.3,
+     0.9
+    ],
+    [
+     8.261,
+     -18.579,
+     0.8,
+     0.72
+    ]
+   ],
+   "mirror": true,
+   "k": 0.45,
+   "op": "add"
+  },
+  {
+   "name": "toe_knuckle0",
+   "group": "foot",
+   "type": "ellipsoid",
+   "c": [
+    8.304,
+    -15.249,
+    1.5
+   ],
+   "r": [
+    0.95,
+    1.05,
+    0.9
+   ],
+   "mirror": true,
+   "k": 0.4,
+   "op": "add"
+  },
+  {
+   "name": "metatarsal1",
+   "group": "foot",
+   "type": "chain",
+   "pts": [
+    [
+     9.775,
+     -1.87,
+     3.6,
+     0.95
+    ],
+    [
+     11.014,
+     -11.591,
+     1.6,
+     1.1
+    ]
+   ],
+   "mirror": true,
+   "k": 0.8,
+   "op": "add"
+  },
+  {
+   "name": "toe1",
+   "group": "foot",
+   "type": "chain",
+   "pts": [
+    [
+     11.014,
+     -11.591,
+     1.6,
+     1.1
+    ],
+    [
+     11.524,
+     -15.74,
+     1.3,
+     0.9
+    ],
+    [
+     11.94,
+     -19.135,
+     0.8,
+     0.72
+    ]
+   ],
+   "mirror": true,
+   "k": 0.45,
+   "op": "add"
+  },
+  {
+   "name": "toe_knuckle1",
+   "group": "foot",
+   "type": "ellipsoid",
+   "c": [
+    11.477,
+    -15.363,
+    1.5
+   ],
+   "r": [
+    0.95,
+    1.05,
+    0.9
+   ],
+   "mirror": true,
+   "k": 0.4,
+   "op": "add"
+  },
+  {
+   "name": "metatarsal2",
+   "group": "foot",
+   "type": "chain",
+   "pts": [
+    [
+     11.304,
+     -1.682,
+     3.6,
+     0.95
+    ],
+    [
+     13.793,
+     -11.25,
+     1.6,
+     1.1
+    ]
+   ],
+   "mirror": true,
+   "k": 0.8,
+   "op": "add"
+  },
+  {
+   "name": "toe2",
+   "group": "foot",
+   "type": "chain",
+   "pts": [
+    [
+     13.793,
+     -11.25,
+     1.6,
+     1.1
+    ],
+    [
+     14.598,
+     -14.587,
+     1.3,
+     0.9
+    ],
+    [
+     15.327,
+     -17.308,
+     0.8,
+     0.72
+    ]
+   ],
+   "mirror": true,
+   "k": 0.45,
+   "op": "add"
+  },
+  {
+   "name": "toe_knuckle2",
+   "group": "foot",
+   "type": "ellipsoid",
+   "c": [
+    14.505,
+    -14.286,
+    1.5
+   ],
+   "r": [
+    0.95,
+    1.05,
+    0.9
+   ],
+   "mirror": true,
+   "k": 0.4,
+   "op": "add"
+  },
+  {
+   "name": "upperarm",
+   "group": "arm",
+   "type": "chain",
+   "pts": [
+    [
+     15.0,
+     -3.2,
+     120.5,
+     3.5
+    ],
+    [
+     20.761,
+     -4.007,
+     111.522,
+     3.0
+    ],
+    [
+     27.345,
+     -4.928,
+     100.118,
+     2.55
+    ],
+    [
+     31.46,
+     -5.504,
+     92.991,
+     2.1
+    ]
+   ],
+   "mirror": true,
+   "k": 1.5,
+   "op": "add",
+   "k0": 2.4
+  },
+  {
+   "name": "biceps",
+   "group": "arm",
+   "type": "ellipsoid",
+   "c": [
+    23.23,
+    -4.352,
+    107.246
+   ],
+   "r": [
+    1.8,
+    1.9,
+    7.0
+   ],
+   "mirror": true,
+   "k": 2.2,
+   "op": "add",
+   "dir": [
+    0.499,
+    -0.07,
+    -0.864
+   ],
+   "side": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "olecranon",
+   "group": "arm",
+   "type": "ellipsoid",
+   "c": [
+    31.76,
+    -3.904,
+    93.191
+   ],
+   "r": [
+    1.15,
+    1.15,
+    1.45
+   ],
+   "mirror": true,
+   "k": 0.8,
+   "op": "add"
+  },
+  {
+   "name": "epicondyle",
+   "group": "arm",
+   "type": "ellipsoid",
+   "c": [
+    30.06,
+    -5.304,
+    92.991
+   ],
+   "r": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "mirror": true,
+   "k": 0.6,
+   "op": "add"
+  },
+  {
+   "name": "forearm",
+   "group": "arm",
+   "type": "chain",
+   "pts": [
+    [
+     31.46,
+     -5.504,
+     92.991,
+     2.3
+    ],
+    [
+     35.014,
+     -6.877,
+     85.843,
+     2.5
+    ],
+    [
+     39.752,
+     -8.708,
+     76.312,
+     1.95
+    ],
+    [
+     43.306,
+     -10.081,
+     69.164,
+     1.5
+    ]
+   ],
+   "mirror": true,
+   "k": 1.0,
+   "op": "add"
+  },
+  {
+   "name": "brachioradialis",
+   "group": "arm",
+   "type": "ellipsoid",
+   "c": [
+    34.622,
+    -7.849,
+    87.234
+   ],
+   "r": [
+    1.4,
+    1.4,
+    5.5
+   ],
+   "mirror": true,
+   "k": 2.2,
+   "op": "add",
+   "dir": [
+    0.439,
+    -0.17,
+    -0.882
+   ],
+   "side": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "wrist",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    43.306,
+    -10.081,
+    69.164
+   ],
+   "r": [
+    1.7,
+    1.15,
+    1.05
+   ],
+   "mirror": true,
+   "k": 0.8,
+   "op": "add",
+   "dir": [
+    0.4,
+    -0.12,
+    -0.909
+   ],
+   "side": [
+    -0.048,
+    -0.993,
+    0.11
+   ]
+  },
+  {
+   "name": "forearm_tendon0",
+   "group": "arm",
+   "type": "chain",
+   "pts": [
+    [
+     38.684,
+     -8.339,
+     81.722,
+     0.36
+    ],
+    [
+     44.2,
+     -10.518,
+     69.615,
+     0.3
+    ]
+   ],
+   "mirror": true,
+   "k": 0.45,
+   "op": "add"
+  },
+  {
+   "name": "forearm_tendon1",
+   "group": "arm",
+   "type": "chain",
+   "pts": [
+    [
+     38.732,
+     -7.346,
+     81.612,
+     0.36
+    ],
+    [
+     44.239,
+     -9.724,
+     69.527,
+     0.3
+    ]
+   ],
+   "mirror": true,
+   "k": 0.45,
+   "op": "add"
+  },
+  {
+   "name": "palm",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    45.569,
+    -11.062,
+    64.017
+   ],
+   "r": [
+    3.55,
+    1.4,
+    5.5
+   ],
+   "mirror": true,
+   "k": 0.9,
+   "op": "add",
+   "dir": [
+    0.4,
+    -0.12,
+    -0.909
+   ],
+   "side": [
+    -0.048,
+    -0.993,
+    0.11
+   ]
+  },
+  {
+   "name": "thenar",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    43.981,
+    -12.637,
+    66.387
+   ],
+   "r": [
+    1.55,
+    1.3,
+    2.5
+   ],
+   "mirror": true,
+   "k": 0.8,
+   "op": "add",
+   "dir": [
+    0.4,
+    -0.12,
+    -0.909
+   ],
+   "side": [
+    -0.048,
+    -0.993,
+    0.11
+   ]
+  },
+  {
+   "name": "metacarpal_index",
+   "group": "hand",
+   "type": "chain",
+   "pts": [
+    [
+     44.416,
+     -11.387,
+     68.504,
+     0.36
+    ],
+    [
+     48.073,
+     -13.993,
+     59.562,
+     0.5
+    ]
+   ],
+   "mirror": true,
+   "k": 0.4,
+   "op": "add"
+  },
+  {
+   "name": "fknuckle_index0",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    49.152,
+    -14.836,
+    54.312
+   ],
+   "r": [
+    0.7,
+    0.62,
+    0.75
+   ],
+   "mirror": true,
+   "k": 0.3,
+   "op": "add",
+   "dir": [
+    0.266,
+    -0.157,
+    -0.951
+   ],
+   "side": [
+    -0.048,
+    -0.993,
+    0.11
+   ]
+  },
+  {
+   "name": "fknuckle_index1",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    48.803,
+    -15.475,
+    49.95
+   ],
+   "r": [
+    0.6,
+    0.54,
+    0.75
+   ],
+   "mirror": true,
+   "k": 0.3,
+   "op": "add",
+   "dir": [
+    -0.079,
+    -0.144,
+    -0.986
+   ],
+   "side": [
+    -0.048,
+    -0.993,
+    0.11
+   ]
+  },
+  {
+   "name": "finger_index",
+   "group": "hand",
+   "type": "chain",
+   "pts": [
+    [
+     47.615,
+     -13.993,
+     59.361,
+     0.88
+    ],
+    [
+     49.042,
+     -14.836,
+     54.264,
+     0.86
+    ],
+    [
+     48.693,
+     -15.475,
+     49.902,
+     0.72
+    ],
+    [
+     47.426,
+     -15.926,
+     46.543,
+     0.56
+    ]
+   ],
+   "mirror": true,
+   "k": 0.3,
+   "op": "add"
+  },
+  {
+   "name": "knuckle_index",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    47.89,
+    -13.993,
+    59.482
+   ],
+   "r": [
+    0.9,
+    0.85,
+    0.85
+   ],
+   "mirror": true,
+   "k": 0.4,
+   "op": "add"
+  },
+  {
+   "name": "metacarpal_middle",
+   "group": "hand",
+   "type": "chain",
+   "pts": [
+    [
+     44.466,
+     -10.359,
+     68.39,
+     0.36
+    ],
+    [
+     48.344,
+     -11.757,
+     58.946,
+     0.5
+    ]
+   ],
+   "mirror": true,
+   "k": 0.4,
+   "op": "add"
+  },
+  {
+   "name": "fknuckle_middle0",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    49.529,
+    -12.462,
+    53.328
+   ],
+   "r": [
+    0.7,
+    0.62,
+    0.75
+   ],
+   "mirror": true,
+   "k": 0.3,
+   "op": "add",
+   "dir": [
+    0.268,
+    -0.123,
+    -0.956
+   ],
+   "side": [
+    -0.048,
+    -0.993,
+    0.11
+   ]
+  },
+  {
+   "name": "fknuckle_middle1",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    49.164,
+    -12.982,
+    48.652
+   ],
+   "r": [
+    0.6,
+    0.54,
+    0.75
+   ],
+   "mirror": true,
+   "k": 0.3,
+   "op": "add",
+   "dir": [
+    -0.077,
+    -0.11,
+    -0.991
+   ],
+   "side": [
+    -0.048,
+    -0.993,
+    0.11
+   ]
+  },
+  {
+   "name": "finger_middle",
+   "group": "hand",
+   "type": "chain",
+   "pts": [
+    [
+     47.886,
+     -11.757,
+     58.745,
+     0.88
+    ],
+    [
+     49.419,
+     -12.462,
+     53.28,
+     0.86
+    ],
+    [
+     49.054,
+     -12.982,
+     48.604,
+     0.72
+    ],
+    [
+     47.708,
+     -13.332,
+     45.002,
+     0.56
+    ]
+   ],
+   "mirror": true,
+   "k": 0.3,
+   "op": "add"
+  },
+  {
+   "name": "knuckle_middle",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    48.161,
+    -11.757,
+    58.866
+   ],
+   "r": [
+    0.9,
+    0.85,
+    0.85
+   ],
+   "mirror": true,
+   "k": 0.4,
+   "op": "add"
+  },
+  {
+   "name": "metacarpal_ring",
+   "group": "hand",
+   "type": "chain",
+   "pts": [
+    [
+     44.518,
+     -9.287,
+     68.272,
+     0.36
+    ],
+    [
+     48.3,
+     -9.327,
+     59.047,
+     0.5
+    ]
+   ],
+   "mirror": true,
+   "k": 0.4,
+   "op": "add"
+  },
+  {
+   "name": "fknuckle_ring0",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    49.343,
+    -9.778,
+    53.945
+   ],
+   "r": [
+    0.7,
+    0.62,
+    0.75
+   ],
+   "mirror": true,
+   "k": 0.3,
+   "op": "add",
+   "dir": [
+    0.27,
+    -0.087,
+    -0.959
+   ],
+   "side": [
+    -0.048,
+    -0.993,
+    0.11
+   ]
+  },
+  {
+   "name": "fknuckle_ring1",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    49.022,
+    -10.095,
+    49.712
+   ],
+   "r": [
+    0.6,
+    0.54,
+    0.75
+   ],
+   "mirror": true,
+   "k": 0.3,
+   "op": "add",
+   "dir": [
+    -0.075,
+    -0.075,
+    -0.994
+   ],
+   "side": [
+    -0.048,
+    -0.993,
+    0.11
+   ]
+  },
+  {
+   "name": "finger_ring",
+   "group": "hand",
+   "type": "chain",
+   "pts": [
+    [
+     47.842,
+     -9.327,
+     58.845,
+     0.88
+    ],
+    [
+     49.233,
+     -9.778,
+     53.897,
+     0.86
+    ],
+    [
+     48.912,
+     -10.095,
+     49.664,
+     0.72
+    ],
+    [
+     47.704,
+     -10.286,
+     46.403,
+     0.56
+    ]
+   ],
+   "mirror": true,
+   "k": 0.3,
+   "op": "add"
+  },
+  {
+   "name": "knuckle_ring",
+   "group": "hand",
+   "type": "ellipsoid",
+   "c": [
+    48.117,
+    -9.327,
+    58.966
+   ],
+   "r": [
+    0.9,
+    0.85,
+    0.85
+   ],
+   "mirror": true,
+   "k": 0.4,
+   "op": "add"
+  },
+  {
+   "name": "thumb",
+   "group": "hand",
+   "type": "chain",
+   "pts": [
+    [
+     43.568,
+     -12.902,
+     67.451,
+     0.95
+    ],
+    [
+     43.481,
+     -15.45,
+     64.633,
+     0.72
+    ],
+    [
+     43.209,
+     -16.578,
+     61.65,
+     0.58
+    ],
+    [
+     42.602,
+     -17.083,
+     59.173,
+     0.43
+    ]
+   ],
+   "mirror": true,
+   "k": 0.45,
+   "op": "add"
+  }
+ ]
+}

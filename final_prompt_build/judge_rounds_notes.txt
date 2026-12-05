@@ -1,0 +1,299 @@
+Compare rounds: our render (right) vs reference (left), same 960 px height, hstack. Pixel numbers are on the 960 px frames.
+
+ROUND 0 (merge, before rounds): voxel union of balls looked like separate beads -> replaced by smooth-union SDF (polynomial smin per blob, k 0.3-4 cm) + surface nets.
+
+ROUND 1 (rounds/cmp_r1.jpg, posed via rig)
+1. Skin blown out: our lit skin ~245/255 vs ref ~205-215 lit / 120-155 shade. -> base albedo 0.80 -> 0.66, light energy 520 -> 330 W.
+2. Feet/mesh 2.1 cm too high: instep ellipsoid had its 6.2 cm radius vertical (bug); mesh grounded on that bulge so nails floated 11 mm off toes. -> radii reordered along the foot axis.
+3. Chest too narrow: ribcage 20 cm wide vs ref 24 cm. -> ribcage rx 10.0 -> 10.9 cm, upper chest 9.6 -> 10.4.
+4. Limbs too thin: thigh top r 4.6 -> 5.2, mid 3.5 -> 4.0; upper arm 2.2 -> 2.45; forearm 1.95 -> 2.1 cm.
+5. Rigid seams on chest (automatic weights failed on the post-boolean mesh: 132533 verts unweighted). -> weights computed on the clean pre-boolean proxy and transferred (nearest-face interpolated).
+
+ROUND 2 (rounds/cmp_r2.jpg)
+1. Skin still too bright/flat (bg top 152 vs ref 180, skin near white). -> exposure -0.45 -> -0.9, backdrop emission 0.18 -> 0.45 to hold bg ~180-210.
+2. Face hidden: head yawed away from camera (+8 deg) while ref turns ~15 deg toward camera and rolls toward it. -> stand pose head yaw -16 deg, roll 17 deg.
+3. Ears point up like a cat (axis 33 deg up); ref ears ~20 deg up, more sideways. -> ear axis (1,0.28,0.55) -> (1,0.30,0.36), ears 12% larger.
+4. Ribs invisible at this distance (rib r 0.36 cm). -> 0.44 cm, blend k 0.9 -> 0.75.
+5. Hands read as thin claws: finger radii 0.78/0.64/0.50 -> 0.86/0.72/0.56 cm, palm thickness 1.0 -> 1.25 cm.
+
+ROUND 3 (rounds/cmp_r3.jpg)
+1. Head shows profile instead of 3/4 face: FK head yaw/roll were applied in the head's rest frame after ~51 deg of forward pitch from hips/spine/neck, so "yaw" became roll. -> head orientation now set in WORLD space (stabilised head), stand pose yaw 15 deg toward camera, roll 12 deg.
+2. Background top 152 vs ref 180. -> backdrop emission 0.45 -> 0.85.
+(ears now ~20 deg up, ribs visible, hands thicker: confirmed)
+
+ROUND 4 (rounds/cmp_r4.jpg + tmp/head_r4.png close-up)
+1. Face reads as a tube/snout: muzzle protruded 2.1 cm beyond the face plane (ref ~1 cm). -> muzzle y -18.8 -> -17.4, ry 3.0 -> 2.6, k 3.0; nose -20.6 -> -19.7.
+2. Upper teeth sat OUTSIDE the upper lip (front measured at mouth centre height, lip edge is 1.2 cm further back). -> per-tooth ray cast at the lip-edge height, inset 7.5 mm.
+3. Mouth opening 2.6 cm vs ref ~3.2 cm -> cutter half-height 1.45 -> 1.75 cm, front teeth visible length 1.25 -> 1.55 cm (r3).
+
+ROUND 5 (rounds/cmp_r5.jpg + tmp/head_r5.png)
+1. Veins form a regular hexagon net (voronoi edges, ~8 cm cells); ref veins are sparse thin branching lines. -> ridged noise |n-0.5| lines, width 0.022/0.018.
+2. Skin still near white with little form shading (lit skin ~235 vs ref ~210, SSS flattening). -> albedo 0.66 -> 0.58, SSS weight 0.45 -> 0.32.
+3. Ear inside barely pink vs ref clearly pink -> ear tint factor 0.8 -> 1.0, colour (0.78,0.46,0.44).
+4. Lower teeth hidden behind the lower lip from this camera (camera 5 deg above) - accepted.
+5. Hands still ~15% smaller than ref relative to the leg; accepted for now (hand/thigh clearance in the walk).
+
+ROUND 6 (rounds/cmp_r6.jpg)
+1. Whole figure flat and white: the emissive backdrop acted as a huge fill light (form shading gone). -> backdrop invisible to diffuse/glossy/transmission rays (camera + shadows only), world 0.35 -> 0.22.
+2. Veins invisible after the switch to ridged noise (feature size 20 cm, width too small). -> scale 36/80, width 0.03/0.025.
+
+ROUND 7 (rounds/cmp_r7.jpg + tmp/detail_r8.jpg)
+1. Skin now too grey (lit ~185 vs ref ~210). -> exposure -0.9 -> -0.5, albedo 0.58 -> 0.64, backdrop emission 0.85 -> 0.5.
+2. Ribs form continuous horizontal bands across the front of the chest; ref ribs show on the flanks only. -> rib arcs limited to -42..+70 deg (lateral).
+3. Ear hollow and pink tint were on the BACK of the ear (thickness axis sign): ref cup faces forward. -> hollow and concha moved to +t, pink mask uses +t normals.
+4. Toenails hidden inside the toe tips; ref nails prominent. -> base raised to 0.85 x toe radius, 1.6 cm long, 0.58 cm wide; finger claws raised 0.45 -> 0.7.
+
+ROUND 9 (rounds/cmp_r9.jpg + tmp/detail_r9.jpg) -> applied for the final build
+1. Background top ~150 vs ref 180 after the backdrop emission cut. -> emission 0.5 -> 0.75 (no longer lights the creature).
+2. Skin lit ~190 vs ref ~210. -> exposure -0.5 -> -0.3.
+3. Spines invisible at full-body scale (r 0.17-0.36 cm, clear glass). -> radius x1.5, length x1.25, translucent milky material (transmission 0.6, SSS 0.3).
+4. Ribs gone at full-body distance -> lateral rib radius 0.44 -> 0.54 cm.
+5. Ear cups now pink at the front (confirmed fixed).
+
+ROUND 10 (compare_final.jpg first version, scene_v03) -> applied in the final build
+1. Face points ~40 deg down (mouth hidden); ref face looks forward/slightly up. -> head world pitch -17 deg (stand) / -10 deg (walk).
+2. Cranium reads too big: 14.6 x 16.8 cm -> 13.6 x 15.8 cm (r 7.3/8.4/7.8 -> 6.8/7.9/7.35), occiput -6%.
+3. Wasp waist: rib-cage bottom 21 cm wide over a 13 cm waist; ref transition is softer. -> lower rib-cage rx 10.5 -> 9.7, waist rx 6.6 -> 7.4 (k 4.5).
+4. Arms hang too close to the thighs (ref hands sit ~12 cm outside the thighs). -> arm adduction 19 -> 16 deg walk, 13 deg stand.
+5. Weight tests at 85 deg (rounds/weight_test_85deg.jpg): knee, elbow, shoulder deform without collapse; slight volume loss at the inner elbow.
+
+ROUND 11 (walk/0001.png first final frame)
+1. Detached Achilles "fin" behind each ankle: tendon capsule sat 3.0 cm behind the ankle axis while the shin radius there is 1.75 cm (1.2 cm gap, blend k 0.9 too small). -> moved to 1.3-1.9 cm behind, k 1.6.
+2. Walk framing filled ~69% of frame height (framed on the wide A-pose). -> follow cameras reframed on the union of walking poses (fill 0.84 -> ~80%).
+
+==================== PASS 2 (coordinator brief 2026-12-04) ====================
+Changes before round 12: voxel 3.5 -> 3.0 mm (176k verts); every chain is now ONE exact union of its round
+cones blended once (removes the bulge bands at segment joins); vertebra bumps found on the dorsal midline of
+the field; new head (12 cm dome, brow over shallow sockets, lips as separate chains, raised nose), thinner
+cupped ears with antihelix/crus ridges and a translucent SSS ear shader, palms +15%, fingers +12% curled 42 deg,
+toes +22% and splayed, forearm tendons, ribs r 0.62, clavicles/sternum thicker, epigastric hollow,
+scapula edges, spines thicker (base r x2.4) and longer, warm off-white skin with pink extremities, wrinkle bump.
+
+ROUND 12 (rounds/cmp_p1.jpg, rounds/headcmp_p1.jpg)
+1. Face reads as a long trunk pointing down: muzzle front 4.8 cm in front of the forehead and face planes tilted
+   45-55 deg; ref muzzle ~2.5 cm beyond the forehead, face plane ~15-25 deg. -> face/forehead tilt 0.55 -> 0.28,
+   muzzle/nose/lips/chin moved back 0.9-1.0 cm; head world pitch stand -17 -> -25 deg, walk -10 -> -16 deg.
+2. Ears milky grey-white (SSS scale 12 mm washed out the pink); ref ears cream-pink. -> ear shader base
+   (0.90,0.60,0.55), radius (1,0.25,0.14), scale 8 mm.
+3. Veins now too strong (thick saturated blue lines over the chest); ref veins faint. -> amount 1.0 -> 0.6, width 0.042 -> 0.032.
+4. Spines invisible at full-body scale: milky white = background value. -> clear tinted glass (transmission 0.8,
+   IOR 1.5, coat 0.6) so edges catch light; neck/back spines +15% and swept less upward (0.65 -> 0.35).
+
+ROUND 13 (rounds/cmp_p2.jpg, rounds/headcmp_p2.jpg)
+1. Face still seen from above/side: ref head is turned almost frontal to the camera (both ears and the whole
+   face visible) and level; ours yawed 15 deg and pitched down. -> stand head yaw -15 -> -28 deg toward camera,
+   pitch -25 -> -34 (face up); walk pitch -16 -> -20.
+2. Teeth hidden behind the new lips (opening 2.7 cm, bases 7.5 mm behind the lip front). -> opening 3.2 cm,
+   tooth bases 5 mm behind the lip front.
+3. Ears pale white-pink, ref clearly pink-cream. -> ear SSS weight 1.0 -> 0.6, base (0.90,0.56,0.50).
+4. Ear cup too shallow (0.45 cm). -> hollow centre moved in: depth ~0.6 cm.
+
+ROUND 14 (rounds/cmp_p3.jpg, rounds/headcmp_p3.jpg)
+1. Face now frontal like the ref (confirmed). Ears pink-cream and translucent (confirmed).
+2. Teeth sit OUTSIDE: a comb on the muzzle 0.5-1 cm above the opening, the opening itself empty. Their position
+   came from rays on the uncut mesh. -> teeth are now rooted by ray casts on the CUT mesh: from inside the
+   opening straight up/down to the gum wall, base sunk 5 mm.
+3. Mouth reads as a round "O" (3.2 x 4.5 cm visible); ref mouth is a wide grin ~9 x 3 cm. -> cutter half-width
+   4.1 -> 4.4, half-height 1.6 -> 1.4, corners pulled back 1.7 cm.
+
+ROUND 15 (rounds/cmp_p4.jpg, rounds/headcmp_p4.jpg, tmp/mouth_p4.png rest close-up)
+1. In the REST mesh the mouth is right (tmp/mouth_p4.png: 8.8 cm grin, 16 upper + 14 lower needles, lips).
+   In the posed view the teeth float 0.5-1 cm above the opening: jaw/chin skin was weighted partly to the neck
+   while teeth are rigid on the head bone. -> head-group vertices weighted 100% to the head bone (neck blend
+   only on the neck group).
+
+ROUND 16 (rounds/cmp_p5.jpg, rounds/headcmp_p5.jpg, tmp/p5_back.png crop)
+1. Teeth now inside the grin in the posed view, top and bottom rows visible (confirmed).
+2. Head hangs in front of the chest with the neck hidden (stand neck pitch 34 deg on top of a 36 deg rest neck);
+   ref chin sits about at shoulder height with the neck visible. -> stand neck +34 -> +18 deg, head pitch -30.
+3. Spines invisible even in a 2x crop (clear glass = background value). -> milky blue-white glass:
+   transmission 0.45, SSS 0.4, coat 1.0.
+4. Chin/throat bulge under the mouth (ref chin small, recessed). -> chin r 2.5 -> 2.1 cm, throat 2.6 -> 2.2 cm.
+5. Shoulders/upper arms too thin vs ref (upper arm 4.9 cm vs ref ~5.5 cm): deltoid r 3.3 -> 3.8, upper arm +10%, forearm +6%.
+
+ROUND 17 (rounds/cmp_p6.jpg, rounds/headcmp_p6.jpg)
+1. Mouth closed and 8 of 30 teeth missing: after shrinking the throat, the ray origin used to find the face
+   front (inside the head at y=-15) fell outside the mesh, so the face front was read as -15.6 cm instead of
+   -20.8 and the mouth cutter landed inside the head. -> all face rays now start in front of the face
+   (y=-40) and travel +Y to the first hit (mouth, nostrils, teeth).
+2. Neck now visible and the head sits higher (confirmed); spines still faint in the full view.
+
+ROUND 18 (rounds/cmp_p7.jpg + level head views rounds/headviews_p7/h1/h2.jpg, tmp/hq34.jpg = ref vs ours at head height)
+1. Face is a separate block jutting 3-4 cm in front of the dome; in the ref the dome front runs straight down
+   to the nose and only the mouth area protrudes (~1.5 cm). -> cranium moved 1.4 cm forward and 0.8 cm down,
+   forehead 0.8 cm forward/1 cm down, midface pulled back 0.6 cm.
+2. Dome too narrow and pointed (12.0 cm, bullet top) vs ref round dome ~13.5 cm. -> cranium r 6.0/7.2/6.9 -> 6.7/7.2/6.6,
+   temples r 1.4 -> 1.6, k 2.4.
+3. Mouth opening 2.8 cm with short teeth; ref ~3.3 cm with long crossing needles. -> half-height 1.4 -> 1.65 cm,
+   teeth visible length x1.17 (front 2.1 cm).
+4. Ears stand up like a deer's (26 deg up, root at z 139.8); ref bat ears go out ~17 deg up and attach higher
+   on the dome. -> ear axis (1,0.25,0.5) -> (1,0.35,0.3), root z 139.8 -> 141.2.
+5. Cheeks too narrow under the dome (face 7 cm vs ref ~9.5 cm) -> midface rx 3.5 -> 4.4, cheekbones at x 4.2.
+
+ROUND 19 (tmp/p8view.jpg: ref head | our head at head height | cmp_p8)
+1. Head structure now matches the ref layout (dome front running into the nose, protruding mouth, grin with
+   long needles) - confirmed.
+2. Whole body ~20-25% too skinny in the 3/4 view: torso at the ribcage 75 px vs ref 105 px (frame-height
+   normalised), thigh 30 vs 45 px, upper arm 18 vs 28 px. -> ribcage rx 10.9 -> 11.8, upper chest 10.4 -> 11.4,
+   pelvis 8.3 -> 9.0, waist 7.4 -> 7.9; thigh r 5.2/4.0/3.3 -> 5.9/4.6/3.7; shin 2.7/2.35/1.85 -> 2.95/2.6/2.0;
+   calf 2.2 -> 2.6; upper arm 3.2/2.7/2.3 -> 3.5/3.0/2.55; forearm +10%; biceps +15%.
+
+ROUND 20 (rounds/cmp_p9.jpg, rounds/detail_p9.jpg)
+1. Body girth now close to the ref silhouette (confirmed).
+2. Nose reads as a round knob (1.9 x 2.2 cm bump); ref nose is a small flat ridge with two slits.
+   -> nose r 0.85/0.95/1.1 -> 0.8/0.75/0.95, 0.4 cm further back.
+3. Veins disappeared on the warmer skin (amount 0.6). Brief wants them visible on temples/chest/arms.
+   -> amount 0.9, width 0.038, colour (0.40,0.50,0.86).
+4. Scapulae read as two shields on the back (1.1 cm proud). -> thickness 1.1 -> 0.8 cm.
+5. Fingers look almost straight from the 3/4 view (curl concentrated at the knuckle). -> curl split 8/20/16 deg
+   (44 deg) toward the middle and end joints.
+6. Neck/upper-back spines still hidden behind the shoulder line in the 3/4 view -> +15% length (neck 5.6-8.0 cm).
+
+ROUND 21 (final build scene_v04: compare_final.jpg, rounds/headcmp_final2.jpg, steps/10-12)
+1. Posed head turned fully to the camera (yaw -28 deg) and tipped up 30 deg -> pig-snout read; ref face is
+   3/4, only ~10 deg more toward camera than the body, about level. -> stand head yaw -12, pitch -21
+   (stills and turntable only; walk head motion unchanged).
+Walk checks on the v04 mesh (logs/rig_walk_v04_*.log): planted feet -0.0..+0.0 mm, first swing frame 14.4 mm,
+mid swing 25-59 mm, flat-stance sole drift 0.0 mm (both feet), hand-to-leg minimum 47.2 mm (f25), max leg
+extension 96%.
+
+FIVE BIGGEST REMAINING DIFFERENCES (honest, after round 21)
+1. Face anatomy: ref has a defined upper lip that curls over the teeth, lip corners pulled into creases, a
+   small chin under a fuller lower lip, and a smooth brow with very shallow sockets. Ours has the layout right
+   (dome, nose, protruding mouth, grin, 16+14 needles) but the lips read as soft tubes (r 0.6 cm) and the
+   face planes are blobby; no creases or folds at all.
+2. Ears: ours are flat pink-white leaves 1.2 cm thick with a 0.6 cm cup and two faint ridges; ref ears are
+   larger (~13 x 10 cm), deeply cupped with a rolled rim and strong inner folds, and glow pink with
+   transmitted light. Ours do not show light coming through at this lighting.
+3. Spines: present (30, base up to 0.9 cm, up to 9 cm) and visible in side/back views, but in the main 3/4
+   view they hide behind the shoulder line; the ref shows ~15 long glassy spines silhouetted along the neck
+   and back. Ours are also too few on the lower back.
+4. Skin surface: the ref has fine wrinkles at joints and neck, visible pores, subtle colour mottling and
+   thin cool veins especially on the dome; ours is smooth and uniform (bump only, ~0.6 mm), veins are
+   blotchy noise lines rather than branching vessels, and the chest shows a vertical seam-like sternum ridge.
+5. Anatomy detail on limbs/torso: ref has crisp clavicles, visible serratus/rib lines on the flanks, kneecaps,
+   ankle bones and finger knuckles with tendon lines; ours has the masses (no more segment bands) but those
+   forms are soft and low-contrast at full-body distance. Hands are still narrower than the ref (palm ~7 cm
+   vs ref ~8 cm visible).
+
+==================== PASS 3 (coordinator brief after blind judge: pass 1 = 5, pass 2 = 4.5) ====================
+Changes before round 22 (all in scripts/, see build_log.txt):
+- defect 1: sternum chain (a 1.2 cm ridge) replaced by a soft wide sub-ellipsoid groove (1.7 x 8.5 cm, k 2.4).
+- defect 2: collar under the jaw = hard weight border (throat blob was 100% head, neck verts blended). Face/jaw
+  front (y < -15.5 cm or z > 132.5 cm) stays 100% head (teeth rigid there); the rest of the head group blends
+  head/neck again; throat blob longer and softer (r 2.0 x 3.8 x 1.6, k 3.2); lower lip moved down 1.3 cm.
+- defect 3: veins only on temples, crown, inner arms (normal facing the body), chest sides, faint neck;
+  line width 0.038 -> 0.014 / 0.011, vein colour (0.50,0.57,0.76) for ~15% contrast.
+- 4: neck: head and ears moved +1.4 cm up / 1.6 cm forward on a longer neck; neck pose pitch 10 -> 2 deg (walk)
+  and 18 -> 6 deg (stand); head world pitch -20 -> -27 (walk), -21 -> -28 (stand) = jaw lifted.
+  Thorax forward pitch unchanged at 17 deg (hips 9 + spine 3 + 5) inside the requested 15-20.
+- 5: snout +1.3-1.7 cm forward (muzzle ry 2.6 -> 3.5), mouth cutter half-height 1.65 -> 2.4 cm (x1.45), depth
+  3.4 -> 4.2; lips thinner (x0.78) and pulled back; dark red gum mask; 14 + 12 curved fangs, length x0.5-1.5.
+- 6: ears x0.8 (scale 1.12 -> 0.9), swept back 20 deg, ear shader takes the skin colour, inner cup pink at 0.7.
+- 7: SSS 0.35, radius (1,0.4,0.25), scale 5 mm, roughness 0.45, joint warmth factor 0.7 -> 0.45.
+- 8: 12 crown spines (2.6-5.6 cm), back spines swept more backward, plus 7 lateral spines offset 1.3 cm
+  off the midline on neck/upper back so they break the silhouette in the 3/4 view.
+- 9: muscle ellipsoids softened (biceps/brachioradialis/vastus/calf k 1.2-1.5 -> 2.2-2.4), 4 smoothing passes on
+  arm/leg shafts after remesh, Corrective Smooth (6 it.) on limbs after the Armature modifier.
+
+ROUND 22 (rounds/cmp_q1.jpg, rounds/headcmp_q1.jpg, rounds/headviews_q1.jpg)
+1. Mouth is an empty dark "O" (4.8 cm tall): 9 of 26 fangs failed their gum ray (start points ended inside
+   the solid head behind the bigger cavity), the rest sit deep. -> fangs rooted analytically on the cutter's
+   own gum wall 4.5 mm behind the lip line (no rays); opening half-height 2.4 -> 2.1 cm (x1.27 of pass 2).
+2. Lower jaw reads as a duck bill under the open mouth - partly the empty cavity; re-check after fangs.
+3. Ears now white cat-ears, no pink at all (brief: faint pink in the cup only). -> cup tint (0.86,0.62,0.58) x0.9.
+4. Spines: crown fan and lateral neck spines visible in the head views and break the 3/4 silhouette (confirmed);
+   47 spines total (12 crown, 12 neck, 16 upper back, 7 lower back) - 14 lateral, not 7 as planned.
+5. Arms/legs: shafts smooth in the full view, no bands (confirm in turntable at the end).
+
+ROUND 23 (rounds/cmp_q2.jpg, rounds/headcmp_q2.jpg, rounds/headviews_q2.jpg)
+1. Fangs now fill the grin top and bottom (26, all placed, lengths 0.55-3.0 cm) - fixed.
+2. A horizontal fold under the jaw in the posed view (the "collar"): hard switch from rigid face weights to
+   head/neck blend. -> rigid-face weight now fades in over 2.5 cm (smoothstep) instead of a hard border.
+3. Chin protrudes 1.5 cm past the lower lip (duck-bill read). -> chin 0.9 cm back, r 2.1 -> 2.0.
+
+ROUND 24 (rounds/cmp_q3.jpg, rounds/headcmp_q3.jpg, rounds/detail_q3.jpg)
+1. Chest: no ridge any more, soft groove only (defect 1 fixed). Neck now visible between jaw and clavicles
+   (flaw 4). Fold under the jaw much softer (defect 2). Arms/legs: no sausage bulges in the detail views.
+2. Skin went chalky: lit skin ~240/255, almost no mid-tones (SSS scale 5 mm + rough 0.45 flattened it);
+   veins at width 0.014 vanish at 960 px. -> albedo 0.72 -> 0.70 / 0.655, exposure -0.3 -> -0.45,
+   vein width 0.024 / 0.018 at full strength (colour already near skin, ~15% contrast).
+
+ROUND 25 (rounds/cmp_q4.jpg, rounds/detail_q4.jpg) -> accepted for the pass-3 build
+1. Skin no longer chalky: lit torso ~165/255 next to background ~167 with shading on the forms (ref lit skin
+   ~205, shade ~130-150) - ours is still a little flat but no longer blown out.
+2. Veins: thin lines at ~15% contrast on temples/inner arms/chest sides; at full-body distance they are barely
+   visible (honest: they read only in close-ups).
+
+==================== PASS 4 (final blind judge: pass 3 = 5, pass 1 = 5, first-prompt build = 2) ====================
+Judge's top flaws: (1) matte grey clay skin, no SSS, no veins, opaque spines; (2) small stiff white ears, beak
+snout, no pink nose tip; (3) hard horizontal shelf across chest/shoulders.
+Changes before round 26:
+- skin: albedo 0.70 -> 0.80, SSS 0.35 -> 0.55 with scale 5 -> 12 mm, radius (1,0.45,0.3), roughness 0.45 -> 0.33,
+  coat 0.12 -> 0.35 (rough 0.2) for wet highlights; veins smooth continuous ridged noise (detail 0), wider mask
+  (arms 0.75, legs 0.55, head 0.7, chest 0.65, base 0.25), amount 0.6, colour (0.52,0.58,0.72);
+  spines clear glass (transmission 0.95, rough 0.06, IOR 1.45); ribs extend further to the front (-58 deg).
+- ears x1.33 (scale 0.9 -> 1.2), membrane 1.04 -> 0.84 cm, deeper cup; ear shader SSS 0.9 scale 12 mm, cup pink x1.0.
+- snout softer: muzzle ry 3.5 -> 3.0, k 3.4; fleshy nose tip r 1.05 x 1.0 x 1.0 with a pink mask
+  (nose 1.0, mouth 0.5, finger/toe tips 0.5) -> colour (0.86,0.52,0.52); upper lip radius x1.2.
+- chest shelf: blend radii shoulder fill 2.6 -> 4.0, trapezius 2.6 -> 3.6, clavicle 1.0 -> 1.8 (r -15%),
+  pecs 2.2 -> 3.2, upper chest 3.0 -> 3.8, deltoid 2.4 -> 3.2.
+
+ROUND 26 (rounds/cmp_s1.jpg, rounds/headcmp_s1.jpg; studio test of the first build tmp/studio_test_first/)
+1. Skin now pale, glossy and translucent-looking (SSS glow at fingers/ears); spines are clear glass (confirmed).
+2. Posed view still shows the under-jaw (head pitched up 28 deg) -> beak read and nose tip hidden.
+   -> stand head pitch -28 -> -18, walk -27 -> -21.
+3. Ear cups face sideways/back after the pass-3 sweep, so the camera sees the white back of the leaf.
+   -> ear axis (0.82,0.67,0.30) -> (0.92,0.45,0.32); whole ear faintly pink (0.4) plus the cup at 1.0.
+4. Snout still long: muzzle 0.6 cm back (ry 2.8, k 3.6), lips 0.6 cm back, chin 0.4 back.
+5. Shelf at the clavicle line: trapezius front edge (-6.2 cm) ran across the upper chest. -> trapezius moved
+   1.2 cm back, depth 5.6 -> 4.6, blend 3.6 -> 4.0.
+
+ROUND 27 (rounds/cmp_s2.jpg, rounds/headcmp_s2.jpg, rounds/detail_s2.jpg)
+1. Pink fleshy nose tip now visible, ears larger with pink cups facing the camera, softer snout (confirmed).
+2. Still a faint horizontal band under the clavicles: lower edge of the shoulder-fill blob (z 118.2) meeting
+   the top of the pecs. -> shoulder fill smaller and higher (r 5.4 x 3.0 x 2.8, z 122.4, k 4.5), pecs lower and
+   softer (z 118.2, k 3.8).
+3. Veins invisible on the paler skin (amount 0.6). -> amount 0.9, line width 0.04 (still smooth, detail 0).
+4. Ear cups too white (ear SSS 0.9 washes the pink out). -> ear SSS weight 0.6.
+
+ROUND 28 (rounds/cmp_s3.jpg, rounds/headcmp_s3.jpg, rounds/detail_s3.jpg) -> accepted for scene_v06
+1. Veins now read as faint smooth blue-grey lines on chest, arms, temples (no blotches).
+2. Chest/shoulder band much softer; a slight residual ridge below the clavicles remains at grazing light.
+3. Ear cups pink at the front, rest of the ear faint pink; nose tip pink and fleshy.
+
+==================== PASS 5: HEAD REBUILD (judges: head is the ceiling, video 7/10) ====================
+Before (studio/head/pass4.png): ears stick out sideways, 13.6 cm long, saturated pink; face a 4 cm snout;
+no visible eye hollows; crown spines 2.6-5.6 cm on top; pink tint on neck/chest from red SSS scatter + mouth/shoulder warm masks.
+Changes before round 29: cranium taller (rz 6.6 -> 7.2); muzzle 1.4 cm back and flatter (ry 2.8 -> 2.2); lips 1.2-1.4 cm back,
+10% wider, thinner; sunken eye hollows (sub r 1.75 x 1.3 x 1.3); gaunt cheeks (sub r 1.4 x 1.9 x 1.7); wider, lower grin (cutter
+5.0 x 1.7 cm) with 36 thin needles (r 1.0-1.2 mm, length x0.6-1.4); ears x0.92 long and x0.72 wide (pointed), swept back ~48 deg,
+up ~18 deg; ear tint only in the cup at 0.45 strength, colour (0.84,0.70,0.66); skin SSS radius (1,0.45,0.3) -> (0.9,0.6,0.45);
+mouth/shoulder warm masks reduced/removed; 12 small spines (1.2-3.0 cm) along the BACK of the skull; finger length -15%, claws 2.7 -> 2.2 cm.
+
+ROUND 29 (rounds/headstudio_cmp_t1.jpg: ref head+shoulders | ours in the shared studio)
+1. Ears now pointed and swept back, pale (confirmed). Back-of-skull spines visible above the dome (confirmed).
+2. Face still reads as a snout: the camera sees it from 42 deg to the side (head yaw only 12 deg toward camera),
+   while the ref face is nearly frontal to the camera (nose centred between the ears). -> stand head yaw -12 -> -26 deg.
+3. Muzzle still 2.4 cm proud of the brow; ref ~1.2 cm. -> muzzle 0.4 cm further back, ry 2.2 -> 1.9; lips 0.4 cm back.
+
+ROUND 30 (rounds/headstudio_cmp_t2.jpg)
+1. Face now frontal like the ref (confirmed).
+2. Head reads as a tall bottle: nose-to-chin 7.8 cm vs dome height ~8 cm; ref nose-to-chin is ~half the dome.
+   -> mouth/lips/muzzle up 1.0 cm, chin up 1.4 cm and smaller, jaw/throat up 0.7-1.0 cm.
+3. Grin only ~45% of head width; ref ~65%. -> cutter half-width 5.0 -> 5.6 cm, lips +12% wider, teeth span 4.2 -> 4.7,
+   muzzle rx 4.9 -> 5.4, midface rx 4.4 -> 5.0, cheekbones out to x 4.9.
+4. Head tipped forward (dome top dominates the view). -> stand head pitch -18 -> -26 (face lifted).
+
+ROUND 31 (rounds/headstudio_cmp_t3.jpg)
+1. Wide toothy grin (~11 cm, 30 needles top and bottom, dark interior) and a short lower face now match the ref layout.
+2. No eye hollows visible: the socket cutters (front at y -18.8) sat behind the face surface (-19.6), so they cut nothing.
+   -> sockets moved 1.5 cm forward (y -19.0, r 1.8 x 1.3 x 1.25) so they actually hollow the brow/cheek area.
+3. Dome no wider than the face (13.6 vs ~12 cm); ref dome clearly wider at the temples. -> cranium rx 6.8 -> 7.2,
+   temples out to x 5.9, r 1.9.
+
+ROUND 32 (rounds/headstudio_cmp_t4.jpg) -> accepted for scene_v07
+1. Faint eye hollows now visible under the brow; dome slightly broader at the temples.
+Remaining head differences (honest): dome still taller than wide in this view (ours ~15 x 13.8 cm vs ref ~13 x 14);
+no crisp nose ridge or nostril slits read at this distance; lips do not curl over the teeth; ears pale and pointed
+but smaller and flatter than the ref's broad cupped ears; cheeks only slightly gaunt.
