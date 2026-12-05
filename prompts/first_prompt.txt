@@ -1,0 +1,1 @@
+Build a pale, lanky, eyeless cave creature in Blender with Python, matching the attached reference. Rig it and make it walk.
